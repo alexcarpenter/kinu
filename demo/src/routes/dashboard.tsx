@@ -18,7 +18,7 @@ import {
   Popover,
   PopoverTrigger,
   PopoverContent,
-  Tooltip,
+  Tooltip, TooltipTrigger, TooltipContent,
   Separator,
   DatePicker,
   Table,
@@ -323,32 +323,41 @@ function OverviewTab() {
           </div>
 
           <div style={{display: 'flex', gap: '0.5rem'}}>
-            <Tooltip title="Refresh Data">
-              <Button
-                size="icon"
-                variant="ghost"
-                onClick={() => toast.show('Data refreshed!', {icon: 'Refresh'})}
-              >
-                <iconify-icon icon="lucide:refresh-cw" width="16" height="16" />
-              </Button>
+            <Tooltip>
+              <TooltipTrigger>
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  onClick={() => toast.show('Data refreshed!', {icon: 'Refresh'})}
+                >
+                  <iconify-icon icon="lucide:refresh-cw" width="16" height="16" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>Refresh Data</TooltipContent>
             </Tooltip>
-            <Tooltip title="Share Dashboard">
-              <Button
-                size="icon"
-                variant="ghost"
-                onClick={() => toast.show('Share link copied!', {icon: 'Link'})}
-              >
-                <iconify-icon icon="lucide:share-2" width="16" height="16" />
-              </Button>
+            <Tooltip>
+              <TooltipTrigger>
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  onClick={() => toast.show('Share link copied!', {icon: 'Link'})}
+                >
+                  <iconify-icon icon="lucide:share-2" width="16" height="16" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>Share Dashboard</TooltipContent>
             </Tooltip>
-            <Tooltip title="Print Report">
-              <Button
-                size="icon"
-                variant="ghost"
-                onClick={() => toast.show('Report printed!', {icon: 'Print'})}
-              >
-                <iconify-icon icon="lucide:printer" width="16" height="16" />
-              </Button>
+            <Tooltip>
+              <TooltipTrigger>
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  onClick={() => toast.show('Report printed!', {icon: 'Print'})}
+                >
+                  <iconify-icon icon="lucide:printer" width="16" height="16" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>Print Report</TooltipContent>
             </Tooltip>
           </div>
         </div>
@@ -643,10 +652,13 @@ function OverviewTab() {
             <Card className="stat-card net" style={{cursor: 'pointer'}}>
               <div className="stat-header">
                 <h3>Net Income</h3>
-                <Tooltip title="Net Income = Total Income - Total Expenses">
-                  <Button size="icon" variant="ghost">
-                    <iconify-icon icon="lucide:info" width="16" height="16" />
-                  </Button>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Button size="icon" variant="ghost">
+                      <iconify-icon icon="lucide:info" width="16" height="16" />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>Net Income = Total Income - Total Expenses</TooltipContent>
                 </Tooltip>
               </div>
               <div className="stat-value">${netIncome.toLocaleString()}</div>
@@ -857,14 +869,17 @@ function OverviewTab() {
           >
             <h3 style={{margin: 0}}>Budget Overview</h3>
             <div style={{display: 'flex', gap: '0.5rem'}}>
-              <Tooltip title="Add New Category">
-                <Button
-                  size="icon"
-                  variant="outline"
-                  onClick={() => toast.show('Add category form opened!')}
-                >
-                  ➕
-                </Button>
+              <Tooltip>
+                <TooltipTrigger>
+                  <Button
+                    size="icon"
+                    variant="outline"
+                    onClick={() => toast.show('Add category form opened!')}
+                  >
+                    ➕
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Add New Category</TooltipContent>
               </Tooltip>
               <DropdownMenu>
                 <DropdownMenuTrigger>
@@ -1140,19 +1155,22 @@ function OverviewTab() {
           >
             <h3 style={{margin: 0}}>Recent Transactions</h3>
             <div style={{display: 'flex', gap: '0.5rem'}}>
-              <Tooltip title="Refresh Transactions">
-                <Button
-                  size="icon"
-                  variant="outline"
-                  onClick={() => toast.show('Transactions refreshed!')}
-                >
-                  <iconify-icon
-                    icon="lucide:refresh-cw"
-                    width="16"
-                    height="16"
-                    style={{marginRight: '0.5rem'}}
-                  />
-                </Button>
+              <Tooltip>
+                <TooltipTrigger>
+                  <Button
+                    size="icon"
+                    variant="outline"
+                    onClick={() => toast.show('Transactions refreshed!')}
+                  >
+                    <iconify-icon
+                      icon="lucide:refresh-cw"
+                      width="16"
+                      height="16"
+                      style={{marginRight: '0.5rem'}}
+                    />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Refresh Transactions</TooltipContent>
               </Tooltip>
               <Sheet>
                 <SheetTrigger>
@@ -1901,37 +1919,46 @@ function TransactionsTab() {
             </ToggleGroup>
 
             <div style={{marginLeft: 'auto', display: 'flex', gap: '0.5rem'}}>
-              <Tooltip title="Import Transactions">
-                <Button
-                  size="icon"
-                  variant="outline"
-                  onClick={() => toast.show('Import dialog opened!')}
-                >
-                  <iconify-icon icon="lucide:download" width="16" height="16" />
-                </Button>
+              <Tooltip>
+                <TooltipTrigger>
+                  <Button
+                    size="icon"
+                    variant="outline"
+                    onClick={() => toast.show('Import dialog opened!')}
+                  >
+                    <iconify-icon icon="lucide:download" width="16" height="16" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Import Transactions</TooltipContent>
               </Tooltip>
-              <Tooltip title="Export Transactions">
-                <Button
-                  size="icon"
-                  variant="outline"
-                  onClick={() => toast.show('Export started!')}
-                >
-                  <iconify-icon
-                    icon="lucide:share"
-                    width="16"
-                    height="16"
-                    style={{marginRight: '0.5rem'}}
-                  />
-                </Button>
+              <Tooltip>
+                <TooltipTrigger>
+                  <Button
+                    size="icon"
+                    variant="outline"
+                    onClick={() => toast.show('Export started!')}
+                  >
+                    <iconify-icon
+                      icon="lucide:share"
+                      width="16"
+                      height="16"
+                      style={{marginRight: '0.5rem'}}
+                    />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Export Transactions</TooltipContent>
               </Tooltip>
-              <Tooltip title="Bulk Actions">
-                <Button
-                  size="icon"
-                  variant="outline"
-                  onClick={() => setShowBulkActions(!showBulkActions)}
-                >
-                  <iconify-icon icon="lucide:zap" width="16" height="16" />
-                </Button>
+              <Tooltip>
+                <TooltipTrigger>
+                  <Button
+                    size="icon"
+                    variant="outline"
+                    onClick={() => setShowBulkActions(!showBulkActions)}
+                  >
+                    <iconify-icon icon="lucide:zap" width="16" height="16" />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Bulk Actions</TooltipContent>
               </Tooltip>
             </div>
           </div>
@@ -2614,60 +2641,69 @@ function TransactionsTab() {
                     </div>
                   </div>
                   <div style={{display: 'flex', gap: '0.5rem'}}>
-                    <Tooltip title="Edit Transaction">
-                      <Button
-                        size="icon"
-                        variant="outline"
-                        onClick={(
-                          event: JSX.TargetedMouseEvent<HTMLButtonElement>,
-                        ) => {
-                          event.stopPropagation();
-                          toast.show('Edit opened!');
-                        }}
-                      >
-                        <iconify-icon
-                          icon="lucide:edit"
-                          width="16"
-                          height="16"
-                        />
-                      </Button>
+                    <Tooltip>
+                      <TooltipTrigger>
+                        <Button
+                          size="icon"
+                          variant="outline"
+                          onClick={(
+                            event: JSX.TargetedMouseEvent<HTMLButtonElement>,
+                          ) => {
+                            event.stopPropagation();
+                            toast.show('Edit opened!');
+                          }}
+                        >
+                          <iconify-icon
+                            icon="lucide:edit"
+                            width="16"
+                            height="16"
+                          />
+                        </Button>
+                      </TooltipTrigger>
+                      <TooltipContent>Edit Transaction</TooltipContent>
                     </Tooltip>
-                    <Tooltip title="Duplicate Transaction">
-                      <Button
-                        size="icon"
-                        variant="outline"
-                        onClick={(
-                          event: JSX.TargetedMouseEvent<HTMLButtonElement>,
-                        ) => {
-                          event.stopPropagation();
-                          duplicateTransaction(transaction);
-                        }}
-                      >
-                        <iconify-icon
-                          icon="lucide:copy"
-                          width="16"
-                          height="16"
-                        />
-                      </Button>
+                    <Tooltip>
+                      <TooltipTrigger>
+                        <Button
+                          size="icon"
+                          variant="outline"
+                          onClick={(
+                            event: JSX.TargetedMouseEvent<HTMLButtonElement>,
+                          ) => {
+                            event.stopPropagation();
+                            duplicateTransaction(transaction);
+                          }}
+                        >
+                          <iconify-icon
+                            icon="lucide:copy"
+                            width="16"
+                            height="16"
+                          />
+                        </Button>
+                      </TooltipTrigger>
+                      <TooltipContent>Duplicate Transaction</TooltipContent>
                     </Tooltip>
-                    <Tooltip title="Share Transaction">
-                      <Button
-                        size="icon"
-                        variant="outline"
-                        onClick={(
-                          event: JSX.TargetedMouseEvent<HTMLButtonElement>,
-                        ) => {
-                          event.stopPropagation();
-                          toast.show('Shared!');
-                        }}
-                      >
-                        <iconify-icon
-                          icon="lucide:share"
-                          width="16"
-                          height="16"
-                          style={{marginRight: '0.5rem'}}
-                        />
-                      </Button>
+                    <Tooltip>
+                      <TooltipTrigger>
+                        <Button
+                          size="icon"
+                          variant="outline"
+                          onClick={(
+                            event: JSX.TargetedMouseEvent<HTMLButtonElement>,
+                          ) => {
+                            event.stopPropagation();
+                            toast.show('Shared!');
+                          }}
+                        >
+                          <iconify-icon
+                            icon="lucide:share"
+                            width="16"
+                            height="16"
+                            style={{marginRight: '0.5rem'}}
+                          />
+                        </Button>
+                      </TooltipTrigger>
+                      <TooltipContent>Share Transaction</TooltipContent>
                     </Tooltip>
                     <DropdownMenu>
                       <DropdownMenuTrigger>
@@ -3254,42 +3290,51 @@ function GoalsTab() {
             </ToggleGroup>
 
             <div style={{marginLeft: 'auto', display: 'flex', gap: '0.5rem'}}>
-              <Tooltip title="Bulk Actions">
-                <Button
-                  size="icon"
-                  variant="outline"
-                  onClick={() => toast.show('Bulk actions activated!')}
-                >
-                  <iconify-icon
-                    icon="lucide:zap"
-                    width="16"
-                    height="16"
-                    style={{marginRight: '0.5rem'}}
-                  />
-                </Button>
+              <Tooltip>
+                <TooltipTrigger>
+                  <Button
+                    size="icon"
+                    variant="outline"
+                    onClick={() => toast.show('Bulk actions activated!')}
+                  >
+                    <iconify-icon
+                      icon="lucide:zap"
+                      width="16"
+                      height="16"
+                      style={{marginRight: '0.5rem'}}
+                    />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Bulk Actions</TooltipContent>
               </Tooltip>
-              <Tooltip title="Export Goals">
-                <Button
-                  size="icon"
-                  variant="outline"
-                  onClick={() => toast.show('Goals exported!')}
-                >
-                  <iconify-icon
-                    icon="lucide:share"
-                    width="16"
-                    height="16"
-                    style={{marginRight: '0.5rem'}}
-                  />
-                </Button>
+              <Tooltip>
+                <TooltipTrigger>
+                  <Button
+                    size="icon"
+                    variant="outline"
+                    onClick={() => toast.show('Goals exported!')}
+                  >
+                    <iconify-icon
+                      icon="lucide:share"
+                      width="16"
+                      height="16"
+                      style={{marginRight: '0.5rem'}}
+                    />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Export Goals</TooltipContent>
               </Tooltip>
-              <Tooltip title="Goal Insights">
-                <Button
-                  size="icon"
-                  variant="outline"
-                  onClick={() => toast.show('Goal insights opened!')}
-                >
-                  🔬
-                </Button>
+              <Tooltip>
+                <TooltipTrigger>
+                  <Button
+                    size="icon"
+                    variant="outline"
+                    onClick={() => toast.show('Goal insights opened!')}
+                  >
+                    🔬
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Goal Insights</TooltipContent>
               </Tooltip>
             </div>
           </div>
@@ -3385,13 +3430,16 @@ function GoalsTab() {
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
-              <Tooltip title="Smart Goal Calculator">
-                <Button
-                  variant="outline"
-                  onClick={() => toast.show('Smart calculator opened!')}
-                >
-                  🧮
-                </Button>
+              <Tooltip>
+                <TooltipTrigger>
+                  <Button
+                    variant="outline"
+                    onClick={() => toast.show('Smart calculator opened!')}
+                  >
+                    🧮
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Smart Goal Calculator</TooltipContent>
               </Tooltip>
             </div>
           </div>
@@ -3790,19 +3838,22 @@ function GoalsTab() {
                         </PopoverContent>
                       </Popover>
 
-                      <Tooltip title="Goal Analytics">
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => toast.show('Goal analytics opened!')}
-                        >
-                          <iconify-icon
-                            icon="lucide:bar-chart-3"
-                            width="16"
-                            height="16"
-                            style={{marginRight: '0.5rem'}}
-                          />
-                        </Button>
+                      <Tooltip>
+                        <TooltipTrigger>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => toast.show('Goal analytics opened!')}
+                          >
+                            <iconify-icon
+                              icon="lucide:bar-chart-3"
+                              width="16"
+                              height="16"
+                              style={{marginRight: '0.5rem'}}
+                            />
+                          </Button>
+                        </TooltipTrigger>
+                        <TooltipContent>Goal Analytics</TooltipContent>
                       </Tooltip>
                     </div>
                   </Card>
@@ -3967,18 +4018,21 @@ function GoalsTab() {
                         </td>
                         <td>
                           <div style={{display: 'flex', gap: '0.5rem'}}>
-                            <Tooltip title="Quick Add">
-                              <Button
-                                size="icon"
-                                variant="outline"
-                                onClick={() => updateGoalProgress(goal.id, 100)}
-                              >
-                                <iconify-icon
-                                  icon="lucide:trending-up"
-                                  width="16"
-                                  height="16"
-                                />
-                              </Button>
+                            <Tooltip>
+                              <TooltipTrigger>
+                                <Button
+                                  size="icon"
+                                  variant="outline"
+                                  onClick={() => updateGoalProgress(goal.id, 100)}
+                                >
+                                  <iconify-icon
+                                    icon="lucide:trending-up"
+                                    width="16"
+                                    height="16"
+                                  />
+                                </Button>
+                              </TooltipTrigger>
+                              <TooltipContent>Quick Add</TooltipContent>
                             </Tooltip>
                             <DropdownMenu>
                               <DropdownMenuTrigger>

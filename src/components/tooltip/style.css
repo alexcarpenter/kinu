@@ -1,19 +1,22 @@
 @import "../../variables.css";
 
 [k="tooltip"] {
+  display: inline-block;
   position: relative;
-  display: inline-flex;
+  anchor-scope: --k-tooltip-trigger;
 }
 
-[k="tooltip"][title]::after {
-  content: attr(title);
+[k="tooltip-trigger"] {
+  display: inline-block;
+  anchor-name: --k-tooltip-trigger;
+}
+
+[k="tooltip-content"] {
+  /* Fallback: absolute positioning above the trigger */
   position: absolute;
+  bottom: calc(100% + 0.25rem);
   left: 50%;
-  bottom: 100%;
-  --k-tl: -50%;
-  --k-tt: 0%;
-  --k-to: -0.25rem;
-  transform: translate(var(--k-tl), calc(var(--k-tt) + var(--k-to)));
+  transform: translateX(-50%);
   background-color: hsl(var(--k-foreground));
   color: hsl(var(--k-background));
   padding: 0.25rem 0.5rem;
@@ -21,47 +24,114 @@
   font-size: 0.75rem;
   line-height: 1rem;
   white-space: nowrap;
+  width: max-content;
   opacity: 0;
   pointer-events: none;
   display: none;
   transition:
     opacity 150ms cubic-bezier(0.4, 0, 0.2, 1),
-    transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
     display 150ms allow-discrete;
   z-index: 10;
 }
 
-[k="tooltip"][side="bottom"][title]::after {
+[k="tooltip-content"][side="bottom"] {
   bottom: auto;
-  top: 100%;
-  --k-to: 0.25rem;
-}
-[k="tooltip"][side="left"][title]::after {
-  top: 50%;
-  left: 0;
-  --k-tt: -50%;
-  --k-tl: -100%;
-  --k-to: 0;
-}
-[k="tooltip"][side="right"][title]::after {
-  top: 50%;
-  left: 100%;
-  --k-tt: -50%;
-  --k-tl: 0;
-  --k-to: 0;
+  top: calc(100% + 0.25rem);
 }
 
-[k="tooltip"][title]:hover::after,
-[k="tooltip"][title]:focus::after {
+[k="tooltip-content"][side="left"] {
+  bottom: auto;
+  left: auto;
+  right: calc(100% + 0.25rem);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+[k="tooltip-content"][side="right"] {
+  bottom: auto;
+  left: calc(100% + 0.25rem);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Show on hover or keyboard focus of the trigger */
+[k="tooltip"]:has([k="tooltip-trigger"]:hover) [k="tooltip-content"],
+[k="tooltip"]:has([k="tooltip-trigger"]:focus-within) [k="tooltip-content"] {
   display: block;
   opacity: 1;
-  transform: translate(var(--k-tl), calc(var(--k-tt) + var(--k-to) * 2));
 }
 
 @starting-style {
-  [k="tooltip"][title]:hover::after,
-  [k="tooltip"][title]:focus::after {
+  [k="tooltip"]:has([k="tooltip-trigger"]:hover) [k="tooltip-content"],
+  [k="tooltip"]:has([k="tooltip-trigger"]:focus-within) [k="tooltip-content"] {
     opacity: 0;
-    transform: translate(var(--k-tl), calc(var(--k-tt) + var(--k-to)));
+  }
+}
+
+@position-try --k-tooltip-bottom {
+  bottom: auto;
+  top: anchor(bottom);
+  margin: 0.25rem 0 0;
+}
+
+@position-try --k-tooltip-top {
+  top: auto;
+  bottom: anchor(top);
+  margin: 0 0 0.25rem;
+}
+
+@position-try --k-tooltip-right {
+  left: anchor(right);
+  right: auto;
+  margin: 0 0 0 0.25rem;
+}
+
+@position-try --k-tooltip-left {
+  right: anchor(left);
+  left: auto;
+  margin: 0 0.25rem 0 0;
+}
+
+@supports (position-anchor: --k-tooltip-trigger) and (position-try-fallbacks: --k-tooltip-bottom) {
+  [k="tooltip-content"] {
+    position: fixed;
+    position-anchor: --k-tooltip-trigger;
+    bottom: anchor(top);
+    top: auto;
+    left: anchor(center);
+    right: auto;
+    transform: translateX(-50%);
+    margin: 0 0 0.25rem;
+    position-try-fallbacks: --k-tooltip-bottom;
+  }
+
+  [k="tooltip-content"][side="bottom"] {
+    top: anchor(bottom);
+    bottom: auto;
+    left: anchor(center);
+    right: auto;
+    transform: translateX(-50%);
+    margin: 0.25rem 0 0;
+    position-try-fallbacks: --k-tooltip-top;
+  }
+
+  [k="tooltip-content"][side="left"] {
+    top: anchor(center);
+    bottom: auto;
+    left: auto;
+    right: anchor(left);
+    transform: translateY(-50%);
+    margin: 0 0.25rem 0 0;
+    position-try-fallbacks: --k-tooltip-right;
+  }
+
+  [k="tooltip-content"][side="right"] {
+    top: anchor(center);
+    bottom: auto;
+    left: anchor(right);
+    right: auto;
+    transform: translateY(-50%);
+    margin: 0 0 0 0.25rem;
+    position-try-fallbacks: --k-tooltip-left;
   }
 }

@@ -38,8 +38,15 @@ export type {
   TabPanelProps,
   TabPanelOwnProps,
 } from './components/tabs/types';
-export {Tooltip} from './components/tooltip';
-export type {TooltipProps, TooltipOwnProps} from './components/tooltip/types';
+export {Tooltip, TooltipTrigger, TooltipContent} from './components/tooltip';
+export type {
+  TooltipProps,
+  TooltipOwnProps,
+  TooltipTriggerProps,
+  TooltipTriggerOwnProps,
+  TooltipContentProps,
+  TooltipContentOwnProps,
+} from './components/tooltip/types';
 export {Progress} from './components/progress';
 export type {ProgressProps, ProgressOwnProps} from './components/progress/types';
 export {Skeleton} from './components/skeleton';

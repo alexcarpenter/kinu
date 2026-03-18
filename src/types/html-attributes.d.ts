@@ -7,6 +7,7 @@ declare module 'preact' {
       commandfor?: Signalish<string | null | undefined>;
       commandFor?: Signalish<string | null | undefined>;
       k?: Signalish<string | undefined>;
+      side?: Signalish<string | null | undefined>;
     }
   }
 }

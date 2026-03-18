@@ -1,20 +1,31 @@
-import {Button, Tooltip} from 'kinu';
+import {Button, Tooltip, TooltipTrigger, TooltipContent} from 'kinu';
 
 export function Demo() {
   return (
     <div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap'}}>
-      <Tooltip title="Save">
-        <Button size="icon">💾</Button>
+      <Tooltip>
+        <TooltipTrigger>
+          <Button size="icon">💾</Button>
+        </TooltipTrigger>
+        <TooltipContent>Save</TooltipContent>
       </Tooltip>
-      <Tooltip title="Delete">
-        <Button size="icon" variant="destructive">
-          🗑
-        </Button>
+      <Tooltip>
+        <TooltipTrigger>
+          <Button size="icon" variant="destructive">
+            🗑
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent>Delete</TooltipContent>
       </Tooltip>
     </div>
   );
 }
 
-export const code = `<Tooltip title="Save"><Button /></Tooltip>`;
+export const code = `<Tooltip>
+  <TooltipTrigger>
+    <Button size="icon">💾</Button>
+  </TooltipTrigger>
+  <TooltipContent>Save</TooltipContent>
+</Tooltip>`;
 
 export default {Demo, code};
